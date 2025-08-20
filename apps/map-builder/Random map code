@@ -1,0 +1,115 @@
+  const handleGenerateRandomMap = () => {
+    const randomInt = (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const randomFloat = (min: number, max: number) => Math.random() * (max - min) + min;
+    const randomId = () => Date.now().toString() + Math.random().toString(36).substring(2);
+  
+    const floorOptions: ('stone' | 'dirt' | 'sand')[] = ['stone', 'dirt', 'sand'];
+    const itemTypes = ['chest', 'bed', 'table', 'chair', 'mushroom', 'rock', 'bush', 'tree'];
+    const newItems = Array.from({ length: randomInt(4, 12) }, () => ({
+      x: randomInt(100, 1000),
+      y: randomInt(100, 1000),
+      id: randomId(),
+      type: itemTypes[randomInt(0, itemTypes.length - 1)],
+      scale: randomFloat(0.8, 1.5),
+      rotation: 45 * randomInt(0, 7),
+    }));
+  
+    const gridSize = 30;
+    const newWalls: Wall[] = [];
+    const newDoors: Wall[] = [];
+    const occupied: { x: number; y: number; w: number; h: number }[] = [];
+  
+    const roomCount = randomInt(2, 5);
+  
+    for (let i = 0; i < roomCount; i++) {
+      let tries = 0;
+      let valid = false;
+      let baseX = 0, baseY = 0, baseW = 0, baseH = 0, wingX = 0, wingY = 0, wingW = 0, wingH = 0;
+  
+      while (!valid && tries < 100) {
+        baseW = Math.round(randomInt(90, 150) / gridSize) * gridSize;
+        baseH = Math.round(randomInt(90, 150) / gridSize) * gridSize;
+        baseX = Math.round(randomInt(100, 800) / gridSize) * gridSize;
+        baseY = Math.round(randomInt(100, 800) / gridSize) * gridSize;
+  
+        // L-shape extension
+        const horizontalWing = Math.random() > 0.5;
+        if (horizontalWing) {
+          wingW = Math.round(randomInt(60, 120) / gridSize) * gridSize;
+          wingH = baseH;
+          wingX = baseX + (Math.random() > 0.5 ? baseW : -wingW);
+          wingY = baseY;
+        } else {
+          wingW = baseW;
+          wingH = Math.round(randomInt(60, 120) / gridSize) * gridSize;
+          wingX = baseX;
+          wingY = baseY + (Math.random() > 0.5 ? baseH : -wingH);
+        }
+  
+        const bounds = [
+          { x: baseX, y: baseY, w: baseW, h: baseH },
+          { x: wingX, y: wingY, w: wingW, h: wingH },
+        ];
+  
+        const overlap = bounds.some(b =>
+          occupied.some(o =>
+            b.x < o.x + o.w &&
+            b.x + b.w > o.x &&
+            b.y < o.y + o.h &&
+            b.y + b.h > o.y
+          )
+        );
+  
+        if (!overlap) valid = true;
+        tries++;
+      }
+  
+      if (!valid) continue;
+  
+      occupied.push({ x: baseX, y: baseY, w: baseW, h: baseH });
+      occupied.push({ x: wingX, y: wingY, w: wingW, h: wingH });
+  
+      const rectangles = [
+        { x: baseX, y: baseY, w: baseW, h: baseH },
+        { x: wingX, y: wingY, w: wingW, h: wingH },
+      ];
+  
+      rectangles.forEach(({ x, y, w, h }) => {
+        const corners = [
+          { x1: x, y1: y, x2: x + w, y2: y },
+          { x1: x + w, y1: y, x2: x + w, y2: y + h },
+          { x1: x + w, y1: y + h, x2: x, y2: y + h },
+          { x1: x, y1: y + h, x2: x, y2: y },
+        ];
+  
+        corners.forEach(c => {
+          newWalls.push({ id: randomId(), ...c });
+        });
+  
+        // Add door to one wall
+        const wall = corners[randomInt(0, corners.length - 1)];
+        const dx = wall.x2 - wall.x1;
+        const dy = wall.y2 - wall.y1;
+        const midX = (wall.x1 + wall.x2) / 2;
+        const midY = (wall.y1 + wall.y2) / 2;
+        const doorLength = gridSize;
+        const doorX1 = midX - (dx === 0 ? 0 : doorLength / 2);
+        const doorY1 = midY - (dy === 0 ? 0 : doorLength / 2);
+        const doorX2 = midX + (dx === 0 ? 0 : doorLength / 2);
+        const doorY2 = midY + (dy === 0 ? 0 : doorLength / 2);
+  
+        newDoors.push({
+          id: randomId(),
+          x1: doorX1,
+          y1: doorY1,
+          x2: doorX2,
+          y2: doorY2
+        });
+      });
+    }
+  
+    setItems(newItems);
+    setWalls(newWalls);
+    setDoors(newDoors);
+    setFloorColor(floorOptions[randomInt(0, floorOptions.length - 1)]);
+  };

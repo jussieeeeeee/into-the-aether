@@ -1,0 +1,20 @@
+{
+  "name": "into-the-aether",
+  "private": true,
+  "packageManager": "pnpm@10.15.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "pnpm -w turbo run dev",
+    "build": "pnpm -w turbo run build",
+    "start": "pnpm -w turbo run start",
+    "lint": "pnpm -w turbo run lint || true",
+    "typecheck": "pnpm -w turbo run typecheck || true"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.6",
+    "typescript": "^5.9.2"
+  }
+}

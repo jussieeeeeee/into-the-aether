@@ -1,0 +1,218 @@
+/* =========================
+   Base (keep structure)
+   ========================= */
+   :root {
+    /* Fallbacks (used if no data-theme present) */
+    --bg: #0f1220;
+    --panel: #171a2b;
+    --muted: #9aa2b1;
+    --text: #e8ecf1;
+    --accent: #6ae3ff;
+    --good: #7dffa3;
+    --warn: #ffd36a;
+    --bad: #ff7d7d;
+  
+    /* Extras for subtle fantasy vibes */
+    --ring: color-mix(in oklab, var(--accent), white 20%);
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
+    --glow: 0 0 0px transparent;
+  }
+  
+  * { box-sizing: border-box; }
+  html, body, #root { height: 100%; }
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    color: var(--text);
+    background:
+      radial-gradient(1200px 800px at 80% -10%, rgba(255,255,255,.04), transparent 60%),
+      linear-gradient(180deg, color-mix(in oklab, var(--bg), black 10%), var(--bg));
+  }
+  
+  /* Layout */
+  .layout { min-height: 100%; display: grid; grid-template-rows: auto 1fr auto; }
+  .topbar {
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 12px 16px; background: color-mix(in oklab, var(--panel), black 10%); border-bottom: 1px solid #1f233a;
+    box-shadow: var(--shadow);
+  }
+  .topbar h1 { font-size: 18px; margin: 0; letter-spacing: .5px; text-shadow: 0 1px 0 rgba(0,0,0,.3); }
+  .topbar nav a {
+    color: var(--muted); margin-left: 12px; text-decoration: none; padding: 6px 10px; border-radius: 8px;
+    transition: 200ms ease;
+  }
+  .topbar nav a:hover { color: var(--text); background: color-mix(in oklab, var(--panel), white 6%); }
+  .topbar nav a.active { background: #1b1f35; color: var(--accent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent), white 30%); }
+  
+  .content { padding: 16px; max-width: 1100px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; gap: 16px; }
+  
+  .panel {
+    background: var(--panel);
+    border: 1px solid color-mix(in oklab, var(--panel), white 8%);
+    border-radius: 12px; padding: 14px; box-shadow: var(--shadow);
+    backdrop-filter: saturate(120%) blur(2px);
+  }
+  .panel h2 { margin: 0 0 10px; font-size: 16px; color: var(--accent); letter-spacing: .6px; }
+  
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .stat { display: grid; grid-template-columns: 120px auto auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid color-mix(in oklab, var(--panel), white 6%); }
+  .stat:last-child { border-bottom: none; }
+  
+  .badge { background:#1f2544; border:1px solid #2b325e; padding:2px 8px; border-radius:999px; color: var(--muted); font-size: 12px;}
+  .button, button {
+    background: color-mix(in oklab, var(--panel), white 6%);
+    color: var(--text);
+    border: 1px solid color-mix(in oklab, var(--panel), white 14%);
+    border-radius: 10px; padding: 8px 12px; cursor: pointer;
+    transition: 160ms ease, transform 60ms ease;
+    box-shadow: var(--glow);
+  }
+  button:hover { border-color: var(--ring); transform: translateY(-1px); }
+  button:active { transform: translateY(0); }
+  button:focus-visible { outline: none; box-shadow: 0 0 0 2px black, 0 0 0 4px var(--ring); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  
+  .input {
+    background: color-mix(in oklab, var(--panel), black 8%);
+    border:1px solid color-mix(in oklab, var(--panel), white 12%);
+    color:var(--text); padding:8px 10px; border-radius:10px;
+    transition: 160ms ease; min-width: 48px;
+  }
+  .input:focus { outline: none; border-color: var(--ring); box-shadow: 0 0 0 2px rgba(0,0,0,.4), 0 0 0 4px color-mix(in oklab, var(--ring), white 20%); }
+  
+  .kv { display: grid; grid-template-columns: 120px auto; gap: 8px; }
+  .list { display: grid; gap: 10px; }
+  .tag { background:#25305a; border:1px solid #33407a; padding:2px 8px; border-radius:999px; font-size:12px; color:var(--muted); }
+  .small { font-size: 12px; color: var(--muted); }
+  .dmg { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; letter-spacing: .2px; }
+  hr { border: none; border-top: 1px solid color-mix(in oklab, var(--panel), white 10%); margin: 12px 0; }
+  
+  /* Scrollbar for desktop */
+  @media (hover:hover) {
+    * { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--panel), white 20%) transparent; }
+    *::-webkit-scrollbar { height: 10px; width: 10px; }
+    *::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--panel), white 18%); border-radius: 10px; }
+    *::-webkit-scrollbar-thumb:hover { background: color-mix(in oklab, var(--panel), white 28%); }
+  }
+  
+  /* =========================
+     Theme Packs
+     ========================= */
+  
+  /* 1) Arcane (cool, luminous blues) */
+  :root[data-theme="arcane"] {
+    --bg: #0b0f1d;
+    --panel: #121833;
+    --muted: #8ea6c7;
+    --text: #e8f3ff;
+    --accent: #7bd3ff;
+    --good: #8dffbf;
+    --warn: #ffe18a;
+    --bad: #ff8f9a;
+    --ring: #7bd3ff;
+    --glow: 0 0 20px rgba(123, 211, 255, .08);
+  }
+  :root[data-theme="arcane"] .panel h2 { text-shadow: 0 0 8px rgba(123,211,255,.22); }
+  
+  /* 2) Obsidian (inky, rune glow) */
+  :root[data-theme="obsidian"] {
+    --bg: #06070b;
+    --panel: #0e111a;
+    --muted: #8c8fa3;
+    --text: #f0f2f8;
+    --accent: #9aa2ff;
+    --good: #85ffcc;
+    --warn: #ffd778;
+    --bad: #ff7f7f;
+    --ring: #9aa2ff;
+    --glow: 0 0 16px rgba(154, 162, 255, .08);
+  }
+  :root[data-theme="obsidian"] .topbar { border-bottom-color: #181c2c; }
+  
+  /* 3) Royal (midnight + gold) */
+  :root[data-theme="royal"] {
+    --bg: #0c0c15;
+    --panel: #141427;
+    --muted: #b8b0a2;
+    --text: #fff8e7;
+    --accent: #ffd166; /* gold */
+    --good: #a5ffcf;
+    --warn: #ffd166;
+    --bad: #ff8a8a;
+    --ring: #ffd166;
+    --glow: 0 0 18px rgba(255, 209, 102, .12);
+  }
+  :root[data-theme="royal"] .panel { border-color: color-mix(in oklab, var(--accent), black 70%); }
+  :root[data-theme="royal"] .panel h2 { color: var(--accent); text-shadow: 0 0 10px rgba(255,209,102,.2); }
+  
+  /* 4) Ember (embers & blood) */
+  :root[data-theme="ember"] {
+    --bg: #1a0b0b;
+    --panel: #1f1416;
+    --muted: #c19b9b;
+    --text: #ffeaea;
+    --accent: #ff8a5b; /* ember */
+    --good: #a8ffb0;
+    --warn: #ffc37a;
+    --bad: #ff6e6e;
+    --ring: #ff8a5b;
+    --glow: 0 0 16px rgba(255, 138, 91, .12);
+  }
+  :root[data-theme="ember"] body {
+    background:
+      radial-gradient(900px 500px at 20% -10%, rgba(255,100,50,.08), transparent 60%),
+      linear-gradient(180deg, #170a0a, var(--bg));
+  }
+  
+  /* 5) Verdant (ancient grove) */
+  :root[data-theme="verdant"] {
+    --bg: #0b120e;
+    --panel: #121c17;
+    --muted: #a6c3af;
+    --text: #e8ffef;
+    --accent: #7ef5b0; /* druidic mint */
+    --good: #90ffb8;
+    --warn: #ffe48e;
+    --bad: #ff9a9a;
+    --ring: #7ef5b0;
+    --glow: 0 0 16px rgba(126, 245, 176, .1);
+  }
+  :root[data-theme="verdant"] .tag { background: #1c3026; border-color: #274b3a; }
+  
+  /* 6) Parchment (light scroll UI) */
+  :root[data-theme="parchment"] {
+    --bg: #f3efe4;
+    --panel: #f9f6ee;
+    --muted: #7a6f5e;
+    --text: #2a241c;
+    --accent: #7a5cff; /* royal ink */
+    --good: #2f8f5f;
+    --warn: #a66b00;
+    --bad: #b33d3d;
+    --ring: #7a5cff;
+    --glow: 0 0 0 transparent;
+  }
+  :root[data-theme="parchment"] body {
+    background:
+      radial-gradient(700px 500px at 10% -10%, rgba(0,0,0,.05), transparent 60%),
+      linear-gradient(180deg, #efe9da, var(--bg));
+  }
+  :root[data-theme="parchment"] .panel {
+    border-color: #e1d7c5;
+    box-shadow: 0 6px 18px rgba(0,0,0,.08);
+  }
+  :root[data-theme="parchment"] .button,
+  :root[data-theme="parchment"] button,
+  :root[data-theme="parchment"] .input {
+    border-radius: 12px;
+  }
+  
+  /* Optional: subtle animated focus ring on inputs in fantasy themes */
+  @keyframes ringPulse {
+    0% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+    100% { box-shadow: 0 0 0 6px rgba(255,255,255,0); }
+  }
+  .input:focus {
+    animation: ringPulse .9s ease forwards;
+  }

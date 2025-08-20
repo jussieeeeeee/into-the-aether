@@ -1,0 +1,83 @@
+/* remove default page margins so background covers full viewport */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@900&display=swap');
+/* AuthGate.css */
+.login-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('/public/ui/welcomescreen.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  
+  .login-card {
+    position: relative;
+    z-index: 1;
+    background-color: rgba(255, 255, 255, 0);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    width: 320px;
+    bottom: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .login-card input {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+  }
+  
+  .login-card .buttons {
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  .login-card button {
+    flex: 1;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  
+.login-card button:nth-child(1) { background: #680dd8; color: white; }
+.login-card button:nth-child(2) { background: #eee; color: #333; }
+
+.login-card h2 {
+  color: #ffffff;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 85%;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}

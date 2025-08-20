@@ -1,0 +1,34 @@
+# macOS
+.DS_Store
+
+# node
+node_modules/
+pnpm-debug.log*
+npm-debug.log*
+yarn-error.log*
+
+# builds (all apps)
+apps/**/dist/
+apps/**/build/
+**/.next/
+**/out/
+
+# electron/map-builder artifacts
+apps/map-builder/public/downloads/
+*.dmg
+*.exe
+*.zip
+*.asar.DS_Store
+node_modules/
+pnpm-debug.log*
+npm-debug.log*
+yarn-error.log*
+apps/**/dist/
+apps/**/build/
+**/.next/
+**/out/
+apps/map-builder/public/downloads/
+*.dmg
+*.exe
+*.zip
+*.asar
